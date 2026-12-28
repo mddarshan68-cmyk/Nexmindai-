@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NEXMIND AI user profile, plan state, and usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 0, "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "planSegment": { "type": "string", "enum": ["student", "professional"] },
+        "planTier": { "type": "string", "enum": ["free", "student_pro_monthly", "student_pro_yearly", "pro_monthly", "pro_yearly"] },
+        "studentDiscount": { "type": "string", "enum": ["none", "school", "college"] },
+        "creditsUsedToday": { "type": "number" },
+        "creditsLimitDaily": { "type": "number" },
+        "totalRequests": { "type": "number" },
+        "lastUsageDate": { "type": "string", "minLength": 0, "maxLength": 10 },
+        "preferredLanguage": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "authProvider": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "planSegment",
+        "planTier",
+        "studentDiscount",
+        "creditsUsedToday",
+        "creditsLimitDaily",
+        "totalRequests",
+        "lastUsageDate",
+        "preferredLanguage",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Metadata for a user conversation inside one of the seven NEXMIND AI products.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "enum": ["nex2", "coders", "think", "art", "maths", "notes", "creators"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "messageCount": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "productId", "title", "language", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a chat session subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "hasImage": { "type": "boolean" },
+        "imageMimeType": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "modelUsed": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "language": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "hasImage", "language", "createdAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Per-request usage tracking record for analytics and credit limits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "enum": ["nex2", "coders", "think", "art", "maths", "notes", "creators"] },
+        "planTier": { "type": "string", "enum": ["free", "student_pro_monthly", "student_pro_yearly", "pro_monthly", "pro_yearly"] },
+        "provider": { "type": "string", "enum": ["gemini", "openai"] },
+        "language": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "planTier", "provider", "language", "hasImage", "createdAt"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Plan upgrade request submitted by a user and approved or rejected by an admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "minLength": 0, "maxLength": 254 },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "segment": { "type": "string", "enum": ["student", "professional"] },
+        "planTier": { "type": "string", "enum": ["student_pro_monthly", "student_pro_yearly", "pro_monthly", "pro_yearly"] },
+        "studentDiscount": { "type": "string", "enum": ["none", "school", "college"] },
+        "effectivePriceInr": { "type": "number" },
+        "institutionName": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "userName", "segment", "planTier", "studentDiscount", "effectivePriceInr", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Document whose presence grants admin RBAC access.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles, plan tier, and daily usage counters."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "User chat sessions across all seven NEXMIND AI products."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered message items inside each chat session."
+    },
+    "/usageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "AI usage tracking logs per request."
+    },
+    "/subscriptionRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRequest" },
+      "description": "Subscription upgrade requests awaiting admin approval."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin role lookup collection."
+    }
+  }
+}

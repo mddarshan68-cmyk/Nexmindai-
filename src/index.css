@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #070402;
+  --color-onyx: #110904;
+  --color-graphite: #1B0F08;
+  --color-gold: #F59E0B;
+  --color-gold-bright: #FDBA74;
+  --color-amber: #F97316;
+  --color-ember: #EA580C;
+  --color-ivory: #FAF4EC;
+  --color-sand: #BBA895;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #070402;
+    color: #FAF4EC;
+    font-family: var(--font-sans);
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.nex-theme-bg {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 24%, rgba(234, 88, 12, 0.14) 0%, rgba(120, 40, 6, 0.05) 55%, transparent 100%),
+    linear-gradient(180deg, #0D0603 0%, #070402 45%, #060301 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(110deg, #FFEDD5 0%, #FDBA74 42%, #F97316 78%, #EA580C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-metallic-btn,
+.nex-orange-btn {
+  background: linear-gradient(135deg, #FB923C 0%, #F97316 52%, #EA580C 100%);
+  color: #140802;
+}
+
+.gold-metallic-btn:hover,
+.nex-orange-btn:hover {
+  background: linear-gradient(135deg, #FDBA74 0%, #FB923C 52%, #F97316 100%);
+}
+
+.nex-composer-shell {
+  background: rgba(24, 13, 6, 0.88);
+  border: 1px solid rgba(249, 115, 22, 0.42);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(251, 146, 60, 0.08) inset;
+}
+
+.nex-composer-shell:focus-within {
+  border-color: rgba(251, 146, 60, 0.78);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7), 0 0 28px rgba(234, 88, 12, 0.16);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.markdown-prose p {
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+.markdown-prose p:last-child {
+  margin-bottom: 0;
+}
+.markdown-prose h1,
+.markdown-prose h2,
+.markdown-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #FAF4EC;
+  margin-top: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.markdown-prose ul,
+.markdown-prose ol {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+}
+.markdown-prose ul {
+  list-style-type: disc;
+}
+.markdown-prose ol {
+  list-style-type: decimal;
+}
+.markdown-prose li {
+  margin-bottom: 0.25rem;
+}
+.markdown-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: rgba(249, 115, 22, 0.16);
+  color: #FDBA74;
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.3rem;
+}
+.markdown-prose pre {
+  background: #0C0703;
+  border: 1px solid rgba(251, 146, 60, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.markdown-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: #F3E6D8;
+  font-size: 0.82rem;
+}
+.markdown-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.markdown-prose th,
+.markdown-prose td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+.markdown-prose th {
+  color: #FDBA74;
+  font-weight: 600;
+}
+.markdown-prose strong {
+  color: #FFF7ED;
+  font-weight: 600;
+}
+.markdown-prose blockquote {
+  border-left: 2px solid rgba(249, 115, 22, 0.55);
+  padding-left: 0.9rem;
+  color: #D5C0AA;
+  margin: 0.75rem 0;
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.035);
+  }
+}
+
+.animate-rise-in {
+  animation: riseIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nex-orb-float {
+  animation: orbFloat 5.5s ease-in-out infinite;
+}
+
+.nex-orb-active {
+  animation: orbPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .nex-orb-float,
+  .nex-orb-active {
+    animation: none;
+  }
+}

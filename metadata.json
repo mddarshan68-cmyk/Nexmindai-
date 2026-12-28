@@ -1,0 +1,6 @@
+{
+  "name": "NEXMIND AI",
+  "description": "Think Smarter. Explore Further. A futuristic AI assistant workspace featuring seven specialized AI products, multimodal vision, voice input, subscriptions, and analytics.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
